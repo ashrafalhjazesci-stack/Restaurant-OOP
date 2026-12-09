@@ -1,3 +1,4 @@
+
 package com.restaurant.gui;
 
 import com.restaurant.exception.DatabaseException;
@@ -12,10 +13,13 @@ import com.restaurant.util.UIUtils;
 
 import javax.swing.*;
 import javax.swing.border.Border;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
 /**
  * حالات الاستخدام 2 إلى 5:
@@ -75,32 +79,24 @@ public class OrderFrame extends BaseFrame {
          */
         lstMenu = new JList<>(menuModel);
 
-        /*
-         * استخدام تصميم البطاقات بدل التصميم النصي العادي.
-         */
         lstMenu.setCellRenderer(new MenuItemCardRenderer());
 
-        /*
-         * عرض البطاقات على أكثر من عمود.
-         */
         lstMenu.setLayoutOrientation(JList.HORIZONTAL_WRAP);
         lstMenu.setVisibleRowCount(-1);
 
-        /*
-         * حجم كل بطاقة.
-         */
         lstMenu.setFixedCellWidth(175);
         lstMenu.setFixedCellHeight(120);
 
-        /*
-         * تنسيق القائمة.
-         */
         lstMenu.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         lstMenu.setBackground(BACKGROUND_COLOR);
-        lstMenu.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+
+        lstMenu.setBorder(
+                BorderFactory.createEmptyBorder(8, 8, 8, 8)
+        );
 
         /*
          * حقل تحديد الكمية.
+         * استخدام الأرقام الإنجليزية.
          */
         spnQty = new JSpinner(
                 new SpinnerNumberModel(1, 1, 50, 1)
@@ -108,6 +104,15 @@ public class OrderFrame extends BaseFrame {
 
         spnQty.setFont(UIUtils.NORMAL);
         spnQty.setPreferredSize(new Dimension(75, 38));
+
+        JSpinner.NumberEditor qtyEditor =
+                new JSpinner.NumberEditor(spnQty, "0");
+
+        qtyEditor.getFormat().setDecimalFormatSymbols(
+                DecimalFormatSymbols.getInstance(Locale.ROOT)
+        );
+
+        spnQty.setEditor(qtyEditor);
 
         /*
          * جدول الطلب الحالي.
@@ -120,15 +125,53 @@ public class OrderFrame extends BaseFrame {
         );
 
         tblOrder = UIUtils.table(orderModel);
+
         tblOrder.setRowHeight(34);
         tblOrder.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        /*
+         * توسيط عناوين الأعمدة.
+         */
+        DefaultTableCellRenderer headerRenderer =
+                (DefaultTableCellRenderer)
+                        tblOrder.getTableHeader().getDefaultRenderer();
+
+        headerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        /*
+         * توسيط محتوى جميع خلايا الجدول.
+         */
+        DefaultTableCellRenderer centerRenderer =
+                new DefaultTableCellRenderer();
+
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < tblOrder.getColumnCount(); i++) {
+
+            tblOrder.getColumnModel()
+                    .getColumn(i)
+                    .setCellRenderer(centerRenderer);
+        }
+
+        /*
+         * توسيط عناوين الأعمدة عمودياً وأفقياً.
+         */
+        tblOrder.getTableHeader().setFont(
+                UIUtils.NORMAL.deriveFont(Font.BOLD, 13f)
+        );
+
+        tblOrder.getTableHeader().setPreferredSize(
+                new Dimension(0, 38)
+        );
 
         /*
          * إجمالي الطلب.
          */
         lblTotal = new JLabel("الإجمالي: 0.00 د.ل");
+
         lblTotal.setFont(UIUtils.TITLE);
         lblTotal.setForeground(BUTTON_RED);
+
         lblTotal.setBorder(
                 BorderFactory.createEmptyBorder(5, 15, 5, 15)
         );
@@ -137,10 +180,13 @@ public class OrderFrame extends BaseFrame {
          * حالة الطلب.
          */
         lblOrderStatus = new JLabel();
+
         lblOrderStatus.setFont(
                 UIUtils.NORMAL.deriveFont(Font.BOLD, 15f)
         );
+
         lblOrderStatus.setForeground(TEXT_COLOR);
+
         lblOrderStatus.setBorder(
                 BorderFactory.createEmptyBorder(8, 12, 8, 12)
         );
@@ -149,6 +195,7 @@ public class OrderFrame extends BaseFrame {
          * لوحة قائمة الطعام.
          */
         JPanel menuSide = createCardPanel();
+
         menuSide.setLayout(new BorderLayout(8, 8));
         menuSide.setPreferredSize(new Dimension(470, 0));
 
@@ -156,27 +203,35 @@ public class OrderFrame extends BaseFrame {
          * عنوان قائمة الطعام.
          */
         JPanel menuHeader = new JPanel(new BorderLayout());
+
         menuHeader.setOpaque(false);
+
         menuHeader.setBorder(
                 BorderFactory.createEmptyBorder(2, 5, 8, 5)
         );
 
         JLabel menuTitle = new JLabel("قائمة الطعام");
+
         menuTitle.setFont(
                 UIUtils.TITLE.deriveFont(Font.BOLD, 20f)
         );
+
         menuTitle.setForeground(TEXT_COLOR);
 
         JLabel menuHint = new JLabel(
                 "اختر الصنف المطلوب من البطاقات"
         );
+
         menuHint.setFont(
                 UIUtils.NORMAL.deriveFont(12f)
         );
+
         menuHint.setForeground(MUTED_TEXT);
 
         JPanel menuTitlePanel = new JPanel();
+
         menuTitlePanel.setOpaque(false);
+
         menuTitlePanel.setLayout(
                 new BoxLayout(menuTitlePanel, BoxLayout.Y_AXIS)
         );
@@ -211,9 +266,11 @@ public class OrderFrame extends BaseFrame {
         addPanel.setBackground(CARD_BACKGROUND);
 
         JLabel quantityLabel = new JLabel("الكمية:");
+
         quantityLabel.setFont(
                 UIUtils.NORMAL.deriveFont(Font.BOLD)
         );
+
         quantityLabel.setForeground(TEXT_COLOR);
 
         JButton btnAdd = createRedButton("إضافة إلى الطلب");
@@ -230,21 +287,26 @@ public class OrderFrame extends BaseFrame {
          * لوحة الطلب الحالي.
          */
         JPanel orderSide = createCardPanel();
+
         orderSide.setLayout(new BorderLayout(8, 8));
 
         /*
          * عنوان الطلب الحالي.
          */
         JPanel orderHeader = new JPanel(new BorderLayout());
+
         orderHeader.setOpaque(false);
+
         orderHeader.setBorder(
                 BorderFactory.createEmptyBorder(2, 5, 8, 5)
         );
 
         JLabel orderTitle = new JLabel("الطلب الحالي");
+
         orderTitle.setFont(
                 UIUtils.TITLE.deriveFont(Font.BOLD, 20f)
         );
+
         orderTitle.setForeground(TEXT_COLOR);
 
         orderHeader.add(orderTitle, BorderLayout.LINE_START);
@@ -263,7 +325,9 @@ public class OrderFrame extends BaseFrame {
          * الجزء السفلي من الطلب.
          */
         JPanel bottom = new JPanel(new BorderLayout(10, 10));
+
         bottom.setBackground(CARD_BACKGROUND);
+
         bottom.setBorder(
                 BorderFactory.createEmptyBorder(10, 0, 0, 0)
         );
@@ -298,6 +362,7 @@ public class OrderFrame extends BaseFrame {
         JPanel content = new JPanel(new BorderLayout(14, 14));
 
         content.setBackground(BACKGROUND_COLOR);
+
         content.setBorder(
                 BorderFactory.createEmptyBorder(14, 14, 14, 14)
         );
@@ -398,10 +463,6 @@ public class OrderFrame extends BaseFrame {
         button.setBackground(BUTTON_RED);
         button.setForeground(Color.WHITE);
 
-        /*
-         * هذه الخصائص مهمة حتى يظهر لون الخلفية
-         * بصورة صحيحة في أنظمة التشغيل المختلفة.
-         */
         button.setOpaque(true);
         button.setContentAreaFilled(true);
         button.setBorderPainted(false);
@@ -420,9 +481,6 @@ public class OrderFrame extends BaseFrame {
                 )
         );
 
-        /*
-         * تغيير لون الزر عند مرور مؤشر الفأرة.
-         */
         button.addMouseListener(new MouseAdapter() {
 
             @Override
@@ -467,7 +525,6 @@ public class OrderFrame extends BaseFrame {
     }
 
     /**
-     * حالة الاستخدام 2:
      * إنشاء طلب جديد فارغ.
      */
     private void newOrder() {
@@ -479,21 +536,14 @@ public class OrderFrame extends BaseFrame {
                         + getCurrentUser().getFullName()
         );
 
-        /*
-         * إزالة تحديد الصنف السابق.
-         */
         lstMenu.clearSelection();
 
-        /*
-         * إعادة الكمية إلى القيمة الافتراضية.
-         */
         spnQty.setValue(1);
 
         refreshOrder();
     }
 
     /**
-     * حالة الاستخدام 3:
      * إضافة صنف إلى الطلب.
      */
     private void addItem() {
@@ -518,7 +568,6 @@ public class OrderFrame extends BaseFrame {
     }
 
     /**
-     * حالة الاستخدام 4:
      * حذف صنف من الطلب.
      */
     private void removeItem() {
@@ -538,7 +587,6 @@ public class OrderFrame extends BaseFrame {
     }
 
     /**
-     * حالتا الاستخدام 5 و6:
      * الدفع ثم إنشاء الإيصال.
      */
     private void pay() {
@@ -575,6 +623,7 @@ public class OrderFrame extends BaseFrame {
 
     /**
      * تحديث جدول الطلب والإجمالي.
+     * استخدام Locale.ROOT لإظهار الأرقام الإنجليزية.
      */
     private void refreshOrder() {
 
@@ -583,13 +632,23 @@ public class OrderFrame extends BaseFrame {
         for (OrderItem line : currentOrder.getItems()) {
 
             orderModel.addRow(new Object[] {
+
                     line.getMenuItem().getDisplayName(),
-                    line.getQuantity(),
+
                     String.format(
+                            Locale.ROOT,
+                            "%d",
+                            line.getQuantity()
+                    ),
+
+                    String.format(
+                            Locale.ROOT,
                             "%.2f",
                             line.getUnitPrice()
                     ),
+
                     String.format(
+                            Locale.ROOT,
                             "%.2f",
                             line.getSubtotal()
                     )
@@ -598,6 +657,7 @@ public class OrderFrame extends BaseFrame {
 
         lblTotal.setText(
                 String.format(
+                        Locale.ROOT,
                         "الإجمالي: %.2f د.ل",
                         currentOrder.getTotal()
                 )
@@ -725,6 +785,7 @@ public class OrderFrame extends BaseFrame {
 
                 lblPrice.setText(
                         String.format(
+                                Locale.ROOT,
                                 "%.2f د.ل",
                                 item.getPrice()
                         )

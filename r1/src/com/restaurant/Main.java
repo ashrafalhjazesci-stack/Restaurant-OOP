@@ -10,7 +10,7 @@ import javax.swing.*;
 /** نقطة بداية نظام إدارة المطعم. */
 public class Main {
     public static void main(String[] args) {
-    	System.out.print("JJJJJJJJJ");
+    	
         UIUtils.setupArabicUI();
 
         SwingUtilities.invokeLater(() -> {

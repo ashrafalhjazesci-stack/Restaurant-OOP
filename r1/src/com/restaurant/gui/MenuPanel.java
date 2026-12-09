@@ -17,6 +17,8 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.util.Locale;
+
 /** حالة الاستخدام 7: إدارة الأصناف (إضافة / تعديل / حذف). */
 public class MenuPanel extends JPanel {
 
@@ -352,11 +354,11 @@ public class MenuPanel extends JPanel {
 
                 model.addRow(new Object[]{
 
-                        m.getId(),
+                		String.format(Locale.ROOT, "%d", m.getId()),
                         m.getName(),
                         m.getCategory(),
                         portion,
-                        String.format("%.2f", m.getPrice()),
+                        String.format(Locale.ROOT, "%.2f", m.getPrice()),
                         m.isAvailable() ? "نعم" : "لا"
 
                 });
