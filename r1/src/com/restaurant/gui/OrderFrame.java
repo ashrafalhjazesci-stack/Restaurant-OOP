@@ -243,7 +243,16 @@ public class OrderFrame extends BaseFrame {
         menuTitlePanel.add(Box.createVerticalStrut(4));
         menuTitlePanel.add(menuHint);
 
+     // زر فتح نظام المراسلة
+        JButton btnChat = createRedButton("المراسلة");
+
+        btnChat.addActionListener(e -> {
+            new ChatFrame(getCurrentUser()).setVisible(true);
+        });
+
+        // إضافة العنوان والزر إلى رأس قائمة الطعام
         menuHeader.add(menuTitlePanel, BorderLayout.LINE_START);
+        menuHeader.add(btnChat, BorderLayout.LINE_END);
 
         /*
          * شريط تمرير بطاقات الطعام.
@@ -417,6 +426,7 @@ public class OrderFrame extends BaseFrame {
         return content;
     }
 
+    
     /**
      * إنشاء لوحة بيضاء على شكل بطاقة.
      */

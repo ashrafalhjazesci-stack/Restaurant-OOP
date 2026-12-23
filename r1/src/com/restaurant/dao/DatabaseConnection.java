@@ -79,7 +79,40 @@ public final class DatabaseConnection {
           + " amount_paid REAL NOT NULL, change_amount REAL NOT NULL DEFAULT 0,"
           + " payment_date TEXT NOT NULL,"
           + " FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE)",
+          
+       // جدول الرسائل
+          "CREATE TABLE IF NOT EXISTS messages ("
+          + " message_id INTEGER PRIMARY KEY AUTOINCREMENT,"
+          + " sender_id INTEGER NOT NULL,"
+          + " recipient_id INTEGER,"
+          + " message_text TEXT NOT NULL,"
+          + " sent_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),"
+          + " FOREIGN KEY (sender_id) REFERENCES users(user_id),"
+          + " FOREIGN KEY (recipient_id) REFERENCES users(user_id))",
 
+          // فهرس لتسريع الوصول إلى الرسائل
+          "CREATE INDEX IF NOT EXISTS idx_messages_sender "
+          + "ON messages(sender_id)",
+
+          "CREATE INDEX IF NOT EXISTS idx_messages_recipient "
+          + "ON messages(recipient_id)",
+          
+          
+       // جدول تتبع الرسائل المقروءة
+          "CREATE TABLE IF NOT EXISTS message_reads ("
+          + " message_id INTEGER NOT NULL,"
+          + " user_id INTEGER NOT NULL,"
+          + " read_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),"
+          + " PRIMARY KEY (message_id, user_id),"
+          + " FOREIGN KEY (message_id) REFERENCES messages(message_id) ON DELETE CASCADE,"
+          + " FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE)",
+
+          // فهرس لتسريع البحث عن الرسائل غير المقروءة
+          "CREATE INDEX IF NOT EXISTS idx_message_reads_user "
+          + "ON message_reads(user_id, message_id)",
+          
+          
+          
             "INSERT OR IGNORE INTO users (user_id, full_name, phone, username, password, role) VALUES"
           + " (1,'مدير النظام','0910000000','admin','admin123','ADMIN'),"
           + " (2,'أحمد علي','0920000000','ahmed','1234','EMPLOYEE')",

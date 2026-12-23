@@ -12,7 +12,8 @@ public class Main {
     public static void main(String[] args) {
     	
         UIUtils.setupArabicUI();
-System.out.print("fffff");
+        
+        System.out.print("fffff");
         SwingUtilities.invokeLater(() -> {
             try {
                 DatabaseConnection.getInstance().getConnection();   // اختبار الاتصال عند البدء

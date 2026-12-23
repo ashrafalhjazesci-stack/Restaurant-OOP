@@ -31,7 +31,7 @@ public abstract class BaseFrame extends JFrame {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(UIUtils.PRIMARY);
         header.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
-        JLabel name = new JLabel("نظام إدارة المطعم  |  " + currentUser.getDescription());
+        JLabel name = new JLabel("نظام إدارة المطعم  |  مرحبا : " + currentUser.getDescription());
         name.setForeground(Color.WHITE);
         name.setFont(UIUtils.NORMAL.deriveFont(Font.BOLD, 15f));
         JButton logout = new JButton("تسجيل الخروج");

@@ -15,6 +15,6 @@ public class Admin extends User {
 
     @Override
     public String getDescription() {
-        return "المدير: " + getFullName();
+        return getFullName();
     }
 }

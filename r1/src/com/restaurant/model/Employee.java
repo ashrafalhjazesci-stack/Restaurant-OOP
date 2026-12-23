@@ -15,6 +15,6 @@ public class Employee extends User {
 
     @Override
     public String getDescription() {
-        return "الموظف: " + getFullName();
+        return getFullName();
     }
 }

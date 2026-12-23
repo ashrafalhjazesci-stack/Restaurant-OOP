@@ -41,6 +41,7 @@ public class AdminDashboard extends BaseFrame {
     private JButton btnMenu;
     private JButton btnEmployees;
     private JButton btnReports;
+    private JButton btnChat;
 
     /*
      * الزر النشط حالياً.
@@ -185,12 +186,14 @@ public class AdminDashboard extends BaseFrame {
         btnMenu = createNavigationButton("إدارة قائمة الطعام");
         btnEmployees = createNavigationButton("إدارة الموظفين");
         btnReports = createNavigationButton("التقارير");
+        btnChat = createNavigationButton("المراسلة");
 
         JButton[] buttons = {
             btnHome,
             btnMenu,
             btnEmployees,
-            btnReports
+            btnReports,
+            btnChat
         };
 
         for (JButton btn : buttons) {
@@ -207,7 +210,10 @@ public class AdminDashboard extends BaseFrame {
         navigation.add(Box.createVerticalStrut(10));
 
         navigation.add(btnReports);
-        navigation.add(Box.createVerticalGlue());
+        navigation.add(Box.createVerticalStrut(10));
+
+        navigation.add(btnChat);
+        navigation.add(Box.createVerticalStrut(10));
 
 
         /*
@@ -228,6 +234,10 @@ public class AdminDashboard extends BaseFrame {
         btnReports.addActionListener(
             e -> showPage("REPORTS", btnReports)
         );
+        
+        btnChat.addActionListener(e -> {
+            new ChatFrame(getCurrentUser()).setVisible(true);
+        });
 
         return navigation;
     }
@@ -245,7 +255,8 @@ public class AdminDashboard extends BaseFrame {
             btnHome,
             btnMenu,
             btnEmployees,
-            btnReports
+            btnReports,
+            btnChat
         };
 
         /*
